@@ -51,10 +51,12 @@ CARS: dict[str, tuple[str, str]] = {
     # Cup / one-make
     "992S_PC_2023": ("Porsche 911 Cup (992)", "Cup"),
     "McLaren_720sGChallenge_2026": ("McLaren 720S Challenge", "Cup"),
+    # Innovative (the game's own class name for the Garage 56 entry)
+    "Camaro_ZL1_2023": ("Chevrolet Camaro ZL1 (Garage 56)", "Innovative"),
 }
 
 # Order in which classes are shown in the menu
-CLASS_ORDER = ["Hypercar", "LMP2", "LMP3", "LMGT3", "GTE", "Cup", "Other"]
+CLASS_ORDER = ["Hypercar", "LMP2", "LMP3", "LMGT3", "GTE", "Cup", "Innovative", "Other"]
 
 CLASS_EMOJI = {
     "Hypercar": "🚀",
@@ -63,6 +65,7 @@ CLASS_EMOJI = {
     "LMGT3": "🏁",
     "GTE": "🔥",
     "Cup": "🏆",
+    "Innovative": "💡",
     "Other": "❓",
 }
 
@@ -76,6 +79,7 @@ TRACKS: dict[str, str] = {
     "Daytonarc": "Daytona",
     "Fuji": "Fuji",
     "Imola": "Imola",
+    "Indianapolis Road Course": "Indianapolis",
     "Interlagos": "Interlagos",
     "Lagunaseca": "Laguna Seca",
     "Lemans": "Le Mans",
@@ -91,6 +95,7 @@ TRACKS: dict[str, str] = {
     "Silverstone_International": "Silverstone Int.",
     "Silverstone_National": "Silverstone Nat.",
     "Spa": "Spa-Francorchamps",
+    "Watkins Glen International": "Watkins Glen",
 }
 
 

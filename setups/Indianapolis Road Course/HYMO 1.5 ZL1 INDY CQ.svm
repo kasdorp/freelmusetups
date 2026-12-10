@@ -1,0 +1,200 @@
+VehicleClassSetting="Chevrolet_Camaro_ZL1 Innovative WEC2023"
+UpgradeSetting=(635,0,0,0)
+//VEH=C:\Program Files (x86)\Steam\steamapps\common\Le Mans Ultimate\Installed\Vehicles\Camaro_ZL1_2023\1.01\397_23_CCZL1.VEH
+//UpgradeClass=
+//Estimates=27
+//Atmos Conditions=19
+//Note: settings commented out if using the default
+
+[GENERAL]
+Notes=""
+Symmetric=1
+CGHeightSetting=0//34.0 cm
+CGRightSetting=0//50.2:49.8
+CGRearSetting=0//51.7:48.3
+WedgeSetting=0//0.00 turns
+FuelSetting=19//22.0L (8.4 laps)
+FuelCapacitySetting=0//N/A
+NumPitstopsSetting=3//3
+Pitstop1Setting=121//121.0L (46.3 laps)
+Pitstop2Setting=121//121.0L (46.3 laps)
+Pitstop3Setting=121//121.0L (46.3 laps)
+
+[LEFTFENDER]
+FenderFlareSetting=0//1
+
+[RIGHTFENDER]
+FenderFlareSetting=0//1
+
+[FRONTWING]
+FWSetting=0//1
+
+[REARWING]
+RWSetting=0//70 deg
+
+[BODYAERO]
+WaterRadiatorSetting=0//0%
+OilRadiatorSetting=0//0%
+BrakeDuctSetting=0//0% Closed
+BrakeDuctRearSetting=0//0% Closed
+
+[SUSPENSION]
+FrontWheelTrackSetting=0//160.1 cm
+RearWheelTrackSetting=0//159.0 cm
+FrontAntiSwaySetting=6//450 N/mm
+RearAntiSwaySetting=1//126 N/mm
+FrontToeInSetting=6//-0.13 deg
+FrontToeOffsetSetting=0//0.00 deg
+RearToeInSetting=9//0.22 deg
+RearToeOffsetSetting=0//0.00 deg
+LeftCasterSetting=10//13.4 deg
+RightCasterSetting=10//13.4 deg
+LeftTrackBarSetting=0//0.0 cm
+RightTrackBarSetting=0//0.0 cm
+Front3rdPackerSetting=0//0.0 cm
+Front3rdSpringSetting=0//Detached
+Front3rdTenderSpringSetting=0//Detached
+Front3rdTenderTravelSetting=0//Detached
+Front3rdSlowBumpSetting=0//1
+Front3rdFastBumpSetting=0//1
+Front3rdSlowReboundSetting=0//1
+Front3rdFastReboundSetting=0//1
+Rear3rdPackerSetting=0//0.0 cm
+Rear3rdSpringSetting=0//Detached
+Rear3rdTenderSpringSetting=0//Detached
+Rear3rdTenderTravelSetting=0//Detached
+Rear3rdSlowBumpSetting=0//1
+Rear3rdFastBumpSetting=0//1
+Rear3rdSlowReboundSetting=0//1
+Rear3rdFastReboundSetting=0//1
+ChassisAdj00Setting=0//None
+ChassisAdj01Setting=0//1
+ChassisAdj02Setting=0//1
+ChassisAdj03Setting=0//1
+ChassisAdj04Setting=0//1
+ChassisAdj05Setting=0//1
+ChassisAdj06Setting=0//1
+ChassisAdj07Setting=0//1
+ChassisAdj08Setting=0//1
+ChassisAdj09Setting=0//1
+ChassisAdj10Setting=0//1
+ChassisAdj11Setting=0//1
+
+[CONTROLS]
+SteerLockSetting=7//607 deg (22.8)
+RearBrakeSetting=10//54.0:46.0
+BrakeMigrationSetting=0// 0.0
+BrakePressureSetting=15//62 kgf (78%)
+HandfrontbrakePressSetting=0// 
+HandbrakePressSetting=0//0%
+TCSetting=0//Aid (Weight Penalty)
+ABSSetting=0//Aid (Weight Penalty)
+TractionControlMapSetting=6//6
+TCPowerCutMapSetting=6//6
+TCSlipAngleMapSetting=7//7
+AntilockBrakeSystemMapSetting=0//0
+
+[ENGINE]
+RevLimitSetting=0//9,000
+EngineBoostSetting=0//1
+RegenerationMapSetting=0//0%
+ElectricMotorMapSetting=0//0
+EngineMixtureSetting=1//Race
+EngineBrakingMapSetting=0//0
+
+[DRIVELINE]
+FinalDriveSetting=0//11/39 (bevel 19/22)
+ReverseSetting=0//16/31 (7.954)
+Gear1Setting=1//28/57 (8.357)
+Gear2Setting=1//315/494 (6.438)
+Gear3Setting=1//147/190 (5.306)
+Gear4Setting=1//35/38 (4.457)
+Gear5Setting=1//77/76 (4.052)
+RatioSetSetting=1//RC Medium
+DiffPumpSetting=0//0%
+DiffPowerSetting=11//24%
+DiffCoastSetting=15//64%
+DiffPreloadSetting=18//100 Nm
+FrontDiffPumpSetting=0//0%
+FrontDiffPowerSetting=0//0%
+FrontDiffCoastSetting=0//0%
+FrontDiffPreloadSetting=0//1
+RearSplitSetting=0// 0.0:100.0
+GearAutoUpShiftSetting=0//Off
+GearAutoDownShiftSetting=0//Off
+
+[FRONTLEFT]
+CamberSetting=40//-2.0 deg
+PressureSetting=0//128 kPa
+PackerSetting=0//0.0 cm
+SpringSetting=38//1700lbf/in
+TenderSpringSetting=0//Detached
+TenderTravelSetting=0//Detached
+SpringRubberSetting=0//Detached
+RideHeightSetting=2//3.2 cm
+SlowBumpSetting=24//25
+FastBumpSetting=59//60
+SlowReboundSetting=44//45
+FastReboundSetting=59//60
+BrakeDiscSetting=0//4.00 cm
+BrakePadSetting=0//1
+CompoundSetting=0//Medium
+
+[FRONTRIGHT]
+CamberSetting=40//-2.0 deg
+PressureSetting=0//128 kPa
+PackerSetting=0//0.0 cm
+SpringSetting=38//1700lbf/in
+TenderSpringSetting=0//Detached
+TenderTravelSetting=0//Detached
+SpringRubberSetting=0//Detached
+RideHeightSetting=2//3.2 cm
+SlowBumpSetting=24//25
+FastBumpSetting=59//60
+SlowReboundSetting=44//45
+FastReboundSetting=59//60
+BrakeDiscSetting=0//4.00 cm
+BrakePadSetting=0//1
+CompoundSetting=0//Medium
+
+[REARLEFT]
+CamberSetting=32//-1.8 deg
+PressureSetting=0//121 kPa
+PackerSetting=0//0.0 cm
+SpringSetting=28//875lbf/in
+TenderSpringSetting=0//Detached
+TenderTravelSetting=0//Detached
+SpringRubberSetting=0//Detached
+RideHeightSetting=3//4.4 cm
+SlowBumpSetting=4//5
+FastBumpSetting=44//45
+SlowReboundSetting=44//45
+FastReboundSetting=44//45
+BrakeDiscSetting=0//3.20 cm
+BrakePadSetting=0//1
+CompoundSetting=0//Medium
+
+[REARRIGHT]
+CamberSetting=32//-1.8 deg
+PressureSetting=0//121 kPa
+PackerSetting=0//0.0 cm
+SpringSetting=28//875lbf/in
+TenderSpringSetting=0//Detached
+TenderTravelSetting=0//Detached
+SpringRubberSetting=0//Detached
+RideHeightSetting=3//4.4 cm
+SlowBumpSetting=4//5
+FastBumpSetting=44//45
+SlowReboundSetting=44//45
+FastReboundSetting=44//45
+BrakeDiscSetting=0//3.20 cm
+BrakePadSetting=0//1
+CompoundSetting=0//Medium
+
+[BASIC]
+Downforce=0.500000
+Balance=0.500000
+Ride=0.500000
+Gearing=0.500000
+Custom=1
+
