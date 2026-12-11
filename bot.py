@@ -10,6 +10,7 @@ from aiogram.types import BotCommand
 
 from config import BOT_TOKEN
 from handlers import router
+from iracing_handlers import router as iracing_router
 
 
 async def main() -> None:
@@ -24,6 +25,7 @@ async def main() -> None:
     bot = Bot(token=BOT_TOKEN, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     dp = Dispatcher()
     dp.include_router(router)
+    dp.include_router(iracing_router)
 
     await bot.set_my_commands([
         BotCommand(command="start", description="Start / Язык"),

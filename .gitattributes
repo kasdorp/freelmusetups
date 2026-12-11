@@ -1,0 +1,2 @@
+# iRacing setups are encrypted binaries: never touch their line ends
+*.sto binary

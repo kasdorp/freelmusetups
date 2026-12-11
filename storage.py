@@ -145,6 +145,19 @@ def mark_announced(ids: set[str], combos: set[tuple[str, str, str]],
         _save(_ANNOUNCED_FILE, _announced)
 
 
+def get_announced_iracing() -> set[str] | None:
+    """iRacing setup ids already announced, None if iRacing never was."""
+    raw = _announced.get("iracing")
+    return None if raw is None else set(raw.split())
+
+
+def mark_announced_iracing(ids: set[str]) -> None:
+    with _lock:
+        # one string, not a list: tens of thousands of ids, one per line, is a mess
+        _announced["iracing"] = " ".join(sorted(ids))
+        _save(_ANNOUNCED_FILE, _announced)
+
+
 def get_all_user_ids() -> list[int]:
     return [int(uid) for uid in _users]
 

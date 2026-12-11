@@ -50,6 +50,7 @@ def kb_language() -> InlineKeyboardMarkup:
 def kb_main(lang: str) -> InlineKeyboardMarkup:
     b = InlineKeyboardBuilder()
     b.row(InlineKeyboardButton(text=t(lang, "btn_get"), callback_data="get"))
+    b.row(InlineKeyboardButton(text=t(lang, "btn_ir"), callback_data="ir|root"))
     b.row(InlineKeyboardButton(text=t(lang, "btn_schedule"), callback_data="schedule"))
     # full-width row of its own: tucked next to "Language" at the bottom nobody noticed it
     b.row(InlineKeyboardButton(text=t(lang, "btn_donate"), callback_data="donate"))

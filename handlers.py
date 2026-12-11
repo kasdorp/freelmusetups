@@ -15,6 +15,7 @@ from aiogram.types import (CallbackQuery, FSInputFile, InlineKeyboardButton,
                            InlineKeyboardMarkup, LabeledPrice, Message,
                            PreCheckoutQuery, TransactionPartnerUser, User)
 
+import iracing
 import storage
 from catalog import car_name, track_name
 from config import BASE_DIR, REQUIRED_CHANNEL
@@ -35,7 +36,11 @@ def user_lang(user_id: int) -> str | None:
 
 def library_counts() -> dict:
     snap = get_snapshot()
+    ir = iracing.get_library()
     return {
+        "ir_setups": ir.n_setups,
+        "ir_cars": len(ir.keys("car")),
+        "ir_tracks": len(ir.keys("track")),
         "n_setups": len(snap.setups),
         "n_cars": len({s.car for s in snap.setups}),
         "n_tracks": len({s.track for s in snap.setups}),
@@ -204,11 +209,11 @@ async def is_subscribed(bot, user_id: int) -> bool:
         return True
 
 
-def kb_subscribe(lang: str) -> InlineKeyboardMarkup:
+def kb_subscribe(lang: str, check_cb: str = "checksub") -> InlineKeyboardMarkup:
     channel_url = f"https://t.me/{REQUIRED_CHANNEL.lstrip('@')}"
     return InlineKeyboardMarkup(inline_keyboard=[
         [InlineKeyboardButton(text=t(lang, "btn_subscribe"), url=channel_url)],
-        [InlineKeyboardButton(text=t(lang, "btn_check_sub"), callback_data="checksub")],
+        [InlineKeyboardButton(text=t(lang, "btn_check_sub"), callback_data=check_cb)],
     ])
 
 
@@ -342,7 +347,8 @@ async def cmd_reload(message: Message) -> None:
     if not storage.is_admin(message.from_user.id):
         return
     snap = get_snapshot(force=True)
-    await message.answer(f"♻️ Library reloaded: {len(snap.setups)} setups.")
+    ir = iracing.get_library(force=True)
+    await message.answer(f"♻️ Library reloaded: {len(snap.setups)} LMU + {ir.n_setups} iRacing setups.")
 
 
 def _combo(s) -> tuple[str, str, str]:
@@ -358,9 +364,29 @@ def _combo_lines(setups) -> list[str]:
     return [f"🏎 {car} @ {track} ({author})" for car, track, author in combos]
 
 
+def _iracing_news(lang: str, lib: iracing.Library, new_ids: set[str], first: bool) -> str:
+    """The iRacing block of the broadcast: an introduction the first time, then
+    which weeks got new setups and for how many cars (files would be thousands)."""
+    if first:
+        return t(lang, "newsetups_ir_first", n=lib.n_setups,
+                 cars=len(lib.keys("car")), tracks=len(lib.keys("track")))
+    weeks: dict[str, set[str]] = {}
+    for i in new_ids:
+        at = iracing.trail(lib.setups[i][1])
+        weeks.setdefault(at["when"].key, set()).add(at["car"].key)
+    lines = [t(lang, "newsetups_ir", n=len(new_ids))]
+    for key in sorted(weeks, key=iracing.when_sort_key)[:8]:
+        lines.append(t(lang, "newsetups_ir_line", when=iracing.when_name(key, lang), cars=len(weeks[key])))
+    if len(weeks) > 8:
+        lines.append(t(lang, "newsetups_more", n=len(weeks) - 8))
+    return "\n".join(lines)
+
+
 def _newsetups_text(lang: str, new_lines: list[str], upd_lines: list[str],
-                    max_lines: int = 40) -> str:
+                    max_lines: int = 40, iracing_news: str = "") -> str:
     parts = [t(lang, "newsetups_header")]
+    if iracing_news:
+        parts.append("\n" + iracing_news)
     budget, hidden = max_lines, 0
     for title_key, lines in (("newsetups_new_title", new_lines),
                              ("newsetups_upd_title", upd_lines)):
@@ -389,9 +415,13 @@ async def cmd_newsetups(message: Message) -> None:
     snap = get_snapshot(force=True)
     current_ids = {s.id: s for s in snap.setups}
     current_hashes = {i: _file_hash(s) for i, s in current_ids.items()}
+    ir_lib = iracing.get_library(force=True)
+    ir_known = storage.get_announced_iracing()
+    ir_new = set(ir_lib.setups) - (ir_known or set())
 
     if not storage.has_announced_baseline():
         storage.mark_announced(set(current_ids), {_combo(s) for s in snap.setups}, current_hashes)
+        storage.mark_announced_iracing(set(ir_lib.setups))
         await message.answer(
             f"ℹ️ First run — baseline set with the current {len(current_ids)} setups. "
             f"Nothing was announced. Next time, only what's new since now will be sent."
@@ -415,7 +445,7 @@ async def cmd_newsetups(message: Message) -> None:
                 if i in known_hashes and known_hashes[i] != current_hashes[i]]
 
     all_combos = known_combos | {_combo(s) for s in new_setups}
-    if not added and not updated:
+    if not added and not updated and not ir_new:
         storage.mark_announced(set(), all_combos, current_hashes)
         await message.answer("ℹ️ No new or updated setups since the last announcement.")
         return
@@ -427,16 +457,18 @@ async def cmd_newsetups(message: Message) -> None:
     for uid in storage.get_all_user_ids():
         lang = storage.get_lang(uid) or "en"
         try:
-            await message.bot.send_message(uid, _newsetups_text(lang, new_lines, upd_lines))
+            news = _iracing_news(lang, ir_lib, ir_new, first=ir_known is None) if ir_new else ""
+            await message.bot.send_message(uid, _newsetups_text(lang, new_lines, upd_lines, iracing_news=news))
             sent += 1
         except Exception:
             failed += 1
         await asyncio.sleep(0.05)
 
     storage.mark_announced({s.id for s in new_setups}, all_combos, current_hashes)
+    storage.mark_announced_iracing(set(ir_lib.setups))
     await message.answer(
         f"✅ Announced {len(new_lines)} new + {len(upd_lines)} updated setup(s) "
-        f"({len(added)} + {len(updated)} files) to {sent} users "
+        f"({len(added)} + {len(updated)} files) and {len(ir_new)} iRacing files to {sent} users "
         f"({failed} failed/blocked the bot)."
     )
 
@@ -534,7 +566,7 @@ async def cmd_stats(message: Message) -> None:
     total, top = storage.stats_summary()
     lines = [
         f"👥 Users: {storage.count_users()}",
-        f"📦 Setups: {len(snap.setups)}",
+        f"📦 Setups: {len(snap.setups)} LMU + {iracing.get_library().n_setups} iRacing",
         f"📥 Downloads: {total}",
         "",
         "🔝 Top downloads:",
