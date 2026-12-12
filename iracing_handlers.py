@@ -105,7 +105,7 @@ async def cb_setup(cb: CallbackQuery) -> None:
         author=html_escape(node.key),
         kind=html_escape(ir.setup_name(setup, lang)),
         folder=html_escape(at["car"].key),
-    )
+    ) + "\n\n" + t(lang, "backup_bot")
     await cb.message.answer_document(FSInputFile(setup.path), caption=caption,
                                      reply_markup=kb_file_donate(lang))
     storage.record_download(car=f"iRacing {ir.car_name(at['car'].key)}", track=at["track"].key, author=node.key)

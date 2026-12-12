@@ -102,6 +102,10 @@ TEXTS: dict[str, dict[str, str]] = {
         "donate_title": "Donation ⭐{n}",
         "donate_desc": "Thank you for supporting LMU Setup Bot!",
         "donate_thanks": "💛 Thank you for the support! Received ⭐{n}.",
+        "backup_bot": (
+            "🛟 Backup bot: @freelmusetups2bot — if this bot gets blocked, that one takes over. "
+            "It isn't running right now, since there's no need for it yet."
+        ),
         # ---- iRacing ----
         "ir_title": "🏁 <b>iRacing setups</b>",
         "ir_choose_cat": "What do you drive? Choose a car type:",
@@ -261,6 +265,10 @@ TEXTS: dict[str, dict[str, str]] = {
         "donate_title": "Донат ⭐{n}",
         "donate_desc": "Спасибо за поддержку LMU Setup Bot!",
         "donate_thanks": "💛 Спасибо за поддержку! Получено ⭐{n}.",
+        "backup_bot": (
+            "🛟 Запасной бот: @freelmusetups2bot — в случае блокировки этого бота работу на себя "
+            "возьмёт он. На данный момент он не работает, поскольку ситуация того не требует."
+        ),
         # ---- iRacing ----
         "ir_title": "🏁 <b>Сетапы iRacing</b>",
         "ir_choose_cat": "На чём ездишь? Выбери тип машины:",

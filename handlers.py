@@ -329,7 +329,7 @@ async def cb_file(cb: CallbackQuery) -> None:
         track=track_name(setup.track),
         author=setup.author,
         track_folder=setup.track,
-    )
+    ) + "\n\n" + t(lang, "backup_bot")
     await cb.message.answer_document(FSInputFile(setup.path), caption=caption,
                                      reply_markup=kb_file_donate(lang))
     storage.record_download(car=setup.car_name, track=setup.track, author=setup.author)
