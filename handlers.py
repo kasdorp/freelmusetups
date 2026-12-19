@@ -17,7 +17,7 @@ from aiogram.types import (CallbackQuery, FSInputFile, InlineKeyboardButton,
 
 import iracing
 import storage
-from catalog import car_name, track_name
+from catalog import car_name, game_folder, track_name
 from config import BASE_DIR, REQUIRED_CHANNEL
 from i18n import t
 from keyboards import (DONATE_AMOUNTS, kb_authors, kb_cars, kb_classes, kb_donate,
@@ -328,7 +328,7 @@ async def cb_file(cb: CallbackQuery) -> None:
         car=setup.car_name,
         track=track_name(setup.track),
         author=setup.author,
-        track_folder=setup.track,
+        track_folder=game_folder(setup.track),
     ) + "\n\n" + t(lang, "backup_bot")
     await cb.message.answer_document(FSInputFile(setup.path), caption=caption,
                                      reply_markup=kb_file_donate(lang))

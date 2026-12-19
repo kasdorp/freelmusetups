@@ -107,5 +107,26 @@ def car_class(folder: str) -> str:
     return CARS.get(folder, ("", "Other"))[1]
 
 
+# Library folders the game reads its setups from another folder for. Every
+# Silverstone layout keeps its setups in Settings\Silverstone, and three
+# circuits the library names its own way: the game reads Portimão from
+# Portimao, COTA from Circuit Of The Americas and Paul Ricard from Paulricard.
+# The bot tells players the game's folder, and make_index.py hands this to
+# SimpleInputs, which installs there.
+GAME_FOLDERS: dict[str, str] = {
+    "Silverstonewec": "Silverstone",
+    "Silverstone_International": "Silverstone",
+    "Silverstone_National": "Silverstone",
+    "Algarve": "Portimao",
+    "COTA": "Circuit Of The Americas",
+    "Paul Ricard": "Paulricard",
+}
+
+
+def game_folder(folder: str) -> str:
+    """The folder under UserData\\player\\Settings the game reads this library folder's setups from."""
+    return GAME_FOLDERS.get(folder, folder)
+
+
 def track_name(folder: str) -> str:
-    return TRACKS.get(folder, folder.replace("_", " "))
+    return TRACKS.get(folder) or TRACKS.get(game_folder(folder)) or folder.replace("_", " ")

@@ -27,20 +27,12 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from catalog import car_class, car_name, track_name
+from catalog import GAME_FOLDERS, car_class, car_name, track_name
 from config import BASE_DIR, SETUPS_DIR
 from library import get_snapshot
 
 OUT = BASE_DIR / "setups_index.json"
 
-# Layouts the library keeps in folders of their own that the game reads from
-# one: every Silverstone layout keeps its setups in Settings\Silverstone.
-# A new layout folder of the same kind needs a line here, nothing in the app.
-GAME_FOLDERS = {
-    "Silverstonewec": "Silverstone",
-    "Silverstone_International": "Silverstone",
-    "Silverstone_National": "Silverstone",
-}
 
 # An endurance marker standing alone as a token, the way library.py reads Q
 # and R: an optional Title-Case condition ("Safe", "Wet"), then E, Endu or
